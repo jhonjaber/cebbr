@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro Educativo Bachillerato en Bienestar Rural</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. THE SETUP */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e2e8f0;
+            /* Light gray background for contrast */
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr;
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px 0;
+            place-items: center;
+        }
+
+        .slide-container {
+            align-items: center;
+            background-color: #FDFBF5;
+            /* Warm Beige Background */
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 720px;
+            justify-content: center;
+            overflow: hidden;
+            padding: 60px;
+            position: relative;
+            width: 1280px;
+        }
+
+        /* 1.1 BACKGROUND STYLING (Subtle Gradient) */
+        .slide-container::before {
+            content: '';
+            height: 100%;
+            left: 0;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 0;
+            background-image: radial-gradient(circle at top left, rgba(0, 100, 0, 0.05), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(0, 74, 173, 0.05), transparent 40%);
+        }
+
+        .slide-container>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 2. CONSISTENT TYPOGRAPHY (Theme Fonts) */
+
+        /* Headings Font */
+        .slide-container h1,
+        .slide-container h2,
+        .slide-container h3 {
+            color: #fff;
+            /* White for contrast */
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+        }
+
+        /* Body Text Font */
+        .slide-container p,
+        .slide-container li,
+        .slide-container .subtitle,
+        .slide-container .number-label,
+        .slide-container .legend li,
+        .slide-container .chart-summary,
+        .slide-container .bar .label,
+        .slide-container th,
+        .slide-container td,
+        .slide-container .alternating-text-tile p,
+        .slide-container .bleed-text-side p {
+            color: #fff;
+            /* White for contrast */
+            font-family: 'Lato', sans-serif;
+        }
+
+        /* Consistent Font Sizes */
+        .slide-container h1 {
+            font-size: 70px;
+        }
+
+        .slide-container .slide-title {
+            /* This is an h2 */
+            font-size: 40px;
+            font-weight: 400;
+            margin-bottom: 40px;
+            text-align: left;
+            width: 100%;
+            color: #006400;
+            /* Deep Green */
+        }
+
+        .slide-container h3 {
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            color: #004AAD;
+            /* Tech Blue */
+        }
+
+        /* Unified body text size */
+        .slide-container p,
+        .slide-container li,
+        .slide-container .subtitle,
+        .slide-container .legend li,
+        .slide-container .chart-summary,
+        .slide-container .bar .label,
+        .slide-container th,
+        .slide-container td,
+        .slide-container .alternating-text-tile p,
+        .slide-container .bleed-text-side p {
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .slide-container .subtitle {
+            font-weight: 400;
+            margin: 20px auto;
+            font-size: 22px;
+        }
+
+        .slide-container .content-area {
+            align-items: center;
+            display: flex;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* 3. LAYOUT DEFINITIONS */
+
+        /* Title_Slide */
+        .title-layout {
+            text-align: center;
+        }
+
+        .title-layout .logo-icon {
+            display: block;
+            margin: 0 auto 30px auto;
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            opacity: 0.95;
+            mix-blend-mode: multiply;
+        }
+
+        /* Two_Column_Tiled_Text */
+        .two-column {
+            align-items: flex-start;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            width: 100%;
+        }
+
+        .two-column.tiled {
+            align-items: stretch;
+        }
+
+        .two-column.tiled>div {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .two-column.tiled h3 {
+            color: #004AAD;
+            /* Tech Blue */
+        }
+
+        .two-column ul {
+            list-style: disc;
+            margin: 0;
+            padding-left: 25px;
+        }
+
+        .two-column li {
+            margin-bottom: 15px;
+        }
+
+        /* Image_Right_Text_Left */
+        .image-wrapper {
+            border-radius: 12px;
+            height: 350px;
+            overflow: hidden;
+            width: 100%;
+            border: 1px solid #eee;
+        }
+
+        .image-wrapper img {
+            height: 100%;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .two-column .image-wrapper img {
+            object-fit: contain;
+            /* Use contain for this layout */
+        }
+
+        /* Tiled_Text_With_Icons */
+        .tiled-content {
+            align-items: stretch;
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .tile {
+            align-items: center;
+            background-color: #F8F8F0;
+            /* Lighter beige */
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: flex-start;
+            padding: 44px 32px 36px 32px;
+            margin: 18px 12px;
+            text-align: center;
+        }
+
+        .tile .icon {
+            color: #006400;
+            /* Deep Green */
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        /* Custom for Logo Tiles */
+        .tile .logo-img {
+            height: 60px;
+            width: auto;
+            max-width: 150px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        /* White variant for partner tiles (used on slide8/slide9) */
+        .tile--white {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            padding: 12px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #222;
+            max-width: 360px;
+            min-height: 110px;
+            margin: 0 8px;
+            text-align: center;
+        }
+
+        .tile--white p {
+            color: #222;
+            text-align: center;
+            margin: 0;
+        }
+
+        .tile-logo {
+            margin-bottom: 18px;
+            max-width: 110px;
+            height: auto;
+        }
+
+        /* Tiled_Images */
+        .image-tile {
+            flex: 1;
+            text-align: center;
+        }
+
+        .image-tile .image-wrapper {
+            height: 225px;
+            margin-bottom: 20px;
+        }
+
+        /* Full_Background_Image (Not used, but styled for completeness) */
+        .full-bg-image {
+            background-position: center;
+            background-size: cover;
+        }
+
+        .full-bg-image .content-overlay {
+            text-align: center;
+        }
+
+        .full-bg-image h2,
+        .full-bg-image p {
+            color: #1e293b;
+        }
+
+        /* Highlighted_Numbers */
+        .highlight-numbers-layout>div:first-child {
+            flex: 0 0 40%;
+            text-align: center;
+        }
+
+        .highlight-numbers-layout .number {
+            color: #006400;
+            /* Deep Green */
+            font-size: 150px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1;
+        }
+
+        .highlight-numbers-layout .number-label {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333333;
+        }
+
+        /* Section_Title */
+        .section-title-layout {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+        }
+
+        .section-title-layout h2 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #333333;
+        }
+
+        .section-title-layout p {
+            font-size: 22px;
+            margin: 0 auto;
+            max-width: 700px;
+            color: #555555;
+        }
+
+        .section-title-layout hr {
+            background-color: #006400;
+            /* Deep Green */
+            border: none;
+            height: 5px;
+            margin: 30px auto;
+            width: 100px;
+        }
+
+        /* Rounded_Image_and_Text */
+        .rounded-image-layout .image-wrapper {
+            border-radius: 50%;
+            flex-shrink: 0;
+            height: 350px;
+            width: 350px;
+            margin: 0 auto;
+        }
+
+        .rounded-image-layout .image-wrapper img {
+            object-fit: cover;
+        }
+
+        .rounded-image-layout.two-column {
+            align-items: center;
+            /* Center items vertically */
+        }
+
+        /* Quote */
+        .quote-layout {
+            text-align: center;
+            width: 80%;
+        }
+
+        .quote-layout blockquote {
+            color: #1e293b;
+            font-size: 48px;
+            font-weight: 400;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.4;
+            margin: 0 0 30px 0;
+            padding: 0 40px;
+            position: relative;
+        }
+
+        .quote-layout blockquote::before,
+        .quote-layout blockquote::after {
+            color: #DDE8DD;
+            /* Light Green */
+            content: '"';
+            font-size: 100px;
+            line-height: 0;
+            position: absolute;
+        }
+
+        .quote-layout blockquote::before {
+            left: -10px;
+            top: 30px;
+        }
+
+        .quote-layout blockquote::after {
+            bottom: 10px;
+            right: -10px;
+        }
+
+        .quote-layout cite {
+            color: #555555;
+            font-size: 22px;
+            font-style: normal;
+            font-family: 'Lato', sans-serif;
+        }
+
+        /* Q&A */
+        .qa-layout {
+            text-align: center;
+            width: 100%;
+            align-self: center;
+        }
+
+        .qa-layout h2 {
+            font-size: 80px;
+            margin-bottom: 20px;
+            color: #006400;
+            /* Deep Green */
+        }
+
+        .qa-layout p {
+            font-size: 22px;
+            color: #333333;
+        }
+
+        /* Bleed_Image_Right */
+        .slide-container.bleed-image-layout {
+            align-items: start;
+            display: grid;
+            gap: 50px;
+            grid-template-columns: 1fr 1fr;
+            padding: 0;
+        }
+
+        .slide-container.bleed-image-layout>.content-container {
+            padding: 60px 0 60px 60px;
+        }
+
+        .slide-container.bleed-image-layout>.image-container {
+            height: 100%;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .slide-container.bleed-image-layout img.bleed-image-side {
+            border-radius: 0 8px 8px 0;
+            height: 100%;
+            max-width: 100%;
+            max-height: 720px;
+            object-fit: cover;
+            object-position: center;
+            width: 100%;
+        }
+
+        .slide-container.bleed-image-layout .bleed-text-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide-container.bleed-image-layout .bleed-text-side p {
+            color: #555555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container" id="slide2">
+        <div class="section-title-layout" style="background-color: #A8E063; border-radius: 8px; padding: 40px 0;">
+            <img src="imagen1.png" alt="Imagen 1" style="display:block; margin:0 auto 0px auto; max-width:1200px; width:100%; height:auto; object-fit:contain; border-radius:24px; box-shadow:0 12px 48px rgba(0,0,0,0.18);">
+            <h2>Nuestra Misión</h2>
+            <p>Un pilar en el desarrollo social y personal de los jóvenes de Risaralda.</p>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide3">
+        <div class="section-title-layout" style="background-color: #A8E063; border-radius: 8px; padding: 40px 0;">
+            <div class="content-area" style="flex-direction: row; gap: 80px; align-items: center; justify-content: center; width: 100%;">
+                <div style="display: flex; flex-direction: column; align-items: center; min-width: 370px;">
+                    <h2 class="slide-title" style="margin-bottom: 32px; text-align:center; width:100%">Liderazgo Comprometido</h2>
+                    <img src="imagen10.png" alt="Imagen del Rector" style="width:350px; height:350px; display:block; object-fit:cover; border-radius:50%; box-shadow:0 4px 24px rgba(0,0,0,0.12);">
+                </div>
+                <div style="max-width: 500px; text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 18px;">
+                    <h3 style="margin-bottom: 0;">Pedro Lucas Torres Bautista</h3>
+                    <p style="font-size: 20px; line-height: 1.6; margin: 0;">El rector Pedro Lucas Torres Bautista ha liderado un esfuerzo incansable para llevar oportunidades educativas a las cabeceras municipales, asegurando que ningún joven se quede atrás.</p>
+                    <p style="font-size: 20px; line-height: 1.6; margin: 0;">Su visión es clave para conectar a los jóvenes rurales con herramientas que les permiten generar soluciones para su propia comunidad.</p>
+                    <div style="margin: 18px 0 0 0; width: 100%;">
+                        <div class="number-label" style="font-size: 26px; font-weight: bold; margin-bottom: 8px; text-align:left;">12 Municipios</div>
+                        <h3 style="margin-bottom: 8px; text-align:left;">Llegando a Risaralda</h3>
+                        <p style="font-size: 18px; line-height: 1.5; text-align:left; margin: 0;">La gestión se enfoca en llegar a los 12 municipios no certificados de Risaralda, brindando acceso donde antes no lo había.</p>
+                        <p style="font-size: 18px; line-height: 1.5; text-align:left; margin: 0;">Este modelo permite a los estudiantes compaginar el estudio con sus labores locales, fortaleciendo el tejido social y económico de la región.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="slide-container" id="slide4">
+        <div class="section-title-layout" style="background-color: #A8E063; border-radius: 20px; padding: 20px 0; position: relative;">
+            <h2 class="slide-title" style="text-align:center; margin-top:1cm; margin-bottom:20px;">Nuestros Estudiantes</h2>
+            <div class="content-area" style="display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:40px;">
+                <div style="flex:1; max-width:calc(420px + 2cm); background:rgba(255,255,255,0.12); border-radius:14px; border:1px solid #e2e8f0; padding:5px 48px; box-shadow:0 4px 16px rgba(0,0,0,0.08); text-align:left; display:flex; flex-direction:column; justify-content:center; margin-left:1cm; margin-bottom:1cm;">
+                    <h3 style="margin-bottom:18px; text-align:center;">El Corazón del CEBBR</h3>
+                    <p style="margin-bottom:14px; font-size:20px; line-height:1.6;">Los estudiantes son el eje central del CEBBR. Gracias al apoyo del proyecto SENATIC y la Organización Internacional del Trabajo (OIT), 
+                      fortalecen sus competencias digitales y aplican la tecnología como medio para generar soluciones sostenibles en sus territorios.
+En un entorno de aprendizaje activo y colaborativo, desarrollan proyectos que integran saber, innovación y compromiso social. Su espíritu emprendedor los convierte en verdaderos agentes de cambio,
+ capaces de mejorar la calidad de vida de sus familias y comunidades rurales.</p>
+                </div>
+                <div style="flex:1; display:flex; align-items:center; justify-content:center; height:100%; min-height:260px;">
+                    <img src="imagen3.png" alt="Nuestros Estudiantes" style="display:block; margin:0 auto; max-width:520px; width:100%; height:auto; object-fit:contain; border-radius:24px; box-shadow:0 8px 32px rgba(0,0,0,0.14);">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide5">
+        <div class="section-title-layout" style="background-color: #A8E063; border-radius: 8px; padding: 20px 0; position: relative;">
+            <h2 class="slide-title" style="text-align:center; margin-top:20; margin-bottom:20px;">Modelo de Bienestar Rural</h2>
+            <div class="content-area">
+                <div class="tiled-content">
+                    <div style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:40px; width:100%; margin-bottom:24px;">
+                        <div style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; text-align:center; flex:1; margin-left:1cm;">
+                            <img src="imagen4.png" alt="Aprendizaje Flexible" style="display:block; margin:0 auto 0 auto; max-width:213px; width:73%; height:auto; object-fit:contain; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.10);">
+                            <h3>Aprendizaje Flexible</h3>
+                            <p style="color:#222;">Se ha actualizado el modelo SAT presencial, integrando nuevas tecnologías que fortalecen la formación técnica y digital de los jóvenes rurales.</p>
+                        </div>
+                        <div style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; text-align:center; flex:1; margin-right:1cm;">
+                            <img src="slocales.png" alt="Soluciones Locales" style="display:block; margin:0 auto 0 auto; max-width:456px; width:100%; height:auto; object-fit:contain; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.10);">
+                            <h3 style="margin-bottom:12px;">Soluciones Locales</h3>
+                            <p style="color:#222;">Los estudiantes transforman su aprendizaje en acciones que mejoran la vida de sus familias y aportan al progreso de sus comunidades rurales.</p>
+                        </div>
+                        <div style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; text-align:center; flex:1;">
+                            <img src="formper.png" alt="Desarrollo Personal" style="display:block; margin:0 auto 0 auto; max-width:270px; width:135%; height:auto; object-fit:contain; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.10);">
+                            <h3 style="margin-bottom:10px;">Desarrollo Personal</h3>
+                            <p style="color:#222;">Impulsamos la proyección de nuestros egresados hacia la educación superior y su actualización constante en un mundo en transformación.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="slide-container" id="slide7">
+        <div class="section-title-layout" style="background-color: #A8E063; border-radius: 8px; padding: 40px 0; position: relative;">
+            <h2 class="slide-title" style="text-align:center; margin-bottom:0;">Centro Educativo Bachillerato en Bienestar Rural</h2>
+            <hr>
+            <h2>Una Alianza Estratégica</h2>
+            <p>para la Transformación Digital</p>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide8">
+        <div style="background-color: #A8E063; border-radius: 8px; padding: 20px 0; width: 100%; height: 100%; display: flex; flex-direction: column;">
+            <div style="display:flex; justify-content:center; align-items:center; width:100%; height:120px;">
+                <h2 class="slide-title" style="text-align:center; margin:50px; margin-top:-0.5cm;">Socios Estratégicos</h2>
+            </div>
+            <div class="content-area">
+                <div class="tiled-content">
+                        <div class="tile tile--white">
+                            <img src="logo_oit.png" alt="Logo OIT" class="logo-img tile-logo">
+                            <p>El enfoque de la OIT para hacer avanzar la justicia social y promover el trabajo decente se basa en el tripartismo y el diálogo social. Reúne a gobiernos, empleadores y trabajadores de sus 187 Estados Miembros, para abordar los retos del mundo del trabajo, establecer y supervisar las normas internacionales del trabajo y colabora con socios de la cooperación al desarrollo en proyectos y programas para ayudar a hacer realidad el Programa de Trabajo Decente.</p>
+                        </div>
+                        <div class="tile tile--white">
+                            <img src="logo_senatic.png" alt="Logo SenaTIC" class="logo-img tile-logo">
+                            <p>Conoce esta nueva apuesta de formación:<br>El proyecto SENATIC es una colaboración entre el Ministerio de Tecnologías de la Información y las Comunicaciones (MinTIC), el Servicio Nacional de Aprendizaje (SENA) y la Organización Internacional del Trabajo (OIT).</p>
+                        </div>
+                        <div class="tile tile--white">
+                            <div class="icon" style="color:#198754; font-size:64px; margin-bottom:18px;"><i class="fa-solid fa-hands-holding-child"></i></div>
+                            <h3 style="color:#198754; font-size:28px; margin-bottom:18px;">Impacto Combinado</h3>
+                            <p>Juntos, CEBBR y nuestros aliados, transformamos vidas y promovemos el desarrollo social sostenible.</p>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide9">
+        <div style="background-color: #A8E063; border-radius: 8px; padding: 20px 0; width: 100%; height: 100%; display: flex; flex-direction: column;">
+            <div style="display:flex; justify-content:center; align-items:center; width:100%; height:120px;">
+                <h2 class="slide-title" style="text-align:center; margin:0;">Estudiantes en Acción</h2>
+            </div>
+            <div class="content-area" style="padding: 10px 60px;">
+                <div class="tiled-content" style="gap:20px; justify-content:center; align-items:flex-start;">
+                    <div style="width:48%; display:flex; justify-content:center;">
+                        <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
+                            <div style="width:100%; height:220px; overflow:hidden; border-radius:18px; background:transparent;">
+                                <img src="imagen8.png" alt="Imagen 8" style="width:100%; height:100%; object-fit:cover; display:block;">
+                            </div>
+                            <p style="text-align:center; margin-top:10px; color:#333; font-size:16px; min-height:36px;">Nuestros estudiantes son el corazón del cambio. Con entusiasmo, creatividad y compromiso, ponen en práctica lo aprendido para mejorar su comunidad. Cada proyecto que desarrollan refleja su pasión por servir, innovar y construir un futuro mejor para sus familias y su región. 
+                                ¡Ellos no solo aprenden, sino que actúan con propósito!.</p>
+                        </div>
+                    </div>
+                    <div style="width:48%; display:flex; justify-content:center;">
+                        <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
+                            <div style="width:100%; height:220px; overflow:hidden; border-radius:18px; background:transparent; margin-top:1cm;">
+                                <img src="imagen9.png" alt="Imagen 9" style="width:100%; height:100%; object-fit:cover; display:block;">
+                            </div>
+                            <p style="text-align:center; margin-top:10px; color:#333; font-size:16px; min-height:36px;">Cuando el conocimiento se une con la acción, nacen grandes historias. Nuestros estudiantes demuestran que la educación va más allá del aula: es trabajo, solidaridad y esperanza.
+                                 Cada paso que dan deja huellas de progreso y orgullo en sus veredas y en cada corazón que tocan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide10">
+        <div style="background-color: #A8E063; border-radius: 8px; padding: 40px 60px; width: 100%; height: 100%; display: flex; flex-direction: column;">
+            <h2 class="slide-title" style="text-align:center;">Impacto Comunitario</h2>
+            <div class="content-area">
+                <div class="two-column">
+                    <div>
+                        <h3>La Escuela como Centro</h3>
+                        <p style="color:#333;">Las aulas no son solo salones; son centros de reunión para el desarrollo integral de la comunidad.</p>
+                        <p style="color:#333;">Los proyectos de los estudiantes y la participación activa de los padres de familia son clave para el éxito de nuestro modelo, creando un ciclo de desarrollo que beneficia a todos.</p>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:center;">
+                        <div class="image-wrapper" style="width:100%; max-width:520px; height:320px;">
+                            <img src="imagen5.png" alt="Impacto Comunitario" style="width:100%; height:100%; object-fit:cover; border-radius:24px; box-shadow:0 8px 32px rgba(0,0,0,0.14);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="slide-container" id="slide11">
+        <div style="background-color: #A8E063; border-radius: 8px; padding: 40px 0; width: 100%; height: 100%; display: flex; flex-direction: column;">
+            <h2 class="slide-title" style="padding: 0 60px; text-align:center;">Nuestra Filosofía</h2>
+            <div class="content-area">
+                <div class="quote-layout">
+                    <blockquote style="font-size:28px;">Generamos cambio y oportunidades.
+Con el apoyo de la OIT, SENATIC y nuestros docentes,
+aprendemos, innovamos y transformamos nuestra comunidad.
+Educación, tecnología y valores que nos preparan para la vida laboral.</blockquote>
+                    <cite>Misión del CEBBR</cite>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide12">
+        <div class="qa-layout" style="background-color: #A8E063; border-radius: 8px; padding: 40px 0; width:100%; height:100%; display: flex; flex-direction: column; justify-content: center;">
+            <h2>Gracias</h2>
+            <p>CENTRO EDUCATIVO BACHILLERATO EN BIENESTAR RURAL</p>
+        </div>
+    </div>
+
+</body>
+</html>
